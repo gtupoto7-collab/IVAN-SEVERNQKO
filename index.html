@@ -201,6 +201,32 @@
       padding: 20px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
+    @keyframes neonRedPulse {
+      0%, 100% {
+        text-shadow: 0 0 6px #ff2a2a, 0 0 14px #ff0000, 0 0 26px rgba(255, 0, 0, 0.85);
+      }
+      50% {
+        text-shadow: 0 0 10px #ff5c5c, 0 0 22px #ff1a1a, 0 0 38px rgba(255, 0, 0, 1);
+      }
+    }
+    .neon-red-title {
+      color: #ff4d4d !important;
+      font-weight: 900 !important;
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem) !important;
+      letter-spacing: 1.4px !important;
+      text-transform: uppercase !important;
+      line-height: 1.2 !important;
+      animation: neonRedPulse 2.2s infinite ease-in-out;
+    }
+    .neon-red-sub {
+      color: #ff5959 !important;
+      font-weight: 900 !important;
+      font-size: clamp(1.05rem, 1.6vw, 1.32rem) !important;
+      letter-spacing: 1px !important;
+      text-transform: uppercase !important;
+      line-height: 1.25 !important;
+      animation: neonRedPulse 2.6s infinite ease-in-out;
+    }
     .smetalo-title {
       color: #f5b301;
       font-weight: 900;
@@ -356,7 +382,7 @@
       </div>
 
             <div class="smetalo-box" id="smetalo">
-        <div class="smetalo-title">SMETALO — SREDNA DEBELINA, KV. METRI, KUBATURA &amp; PQSUK</div>
+        <div class="smetalo-title neon-red-title">СМЕТАЛО — ЗАМАЗКА, БЕТОН, КУБАТУРА И ПЯСЪК</div>
         <div class="calc-grid-3">
           <div class="calc-field">
             <label for="areaInput">Kv. metri (m²)</label>
@@ -388,7 +414,7 @@
         </div>
         <div class="calc-result" id="calcResult"></div>
         <div class="sub-calc" id="smetalo66">
-          <div class="sub-calc-title">OPCIQ 2 — 66 KV. M (3–12 CM, 15%+ MATERIAL DA STIGNE I DA OSTANE)</div>
+          <div class="sub-calc-title neon-red-sub">ОПЦИЯ 2 — 66 КВ. М (3–12 СМ, 15%+ МАТЕРИАЛ ДА СТИГНЕ И ДА ОСТАНЕ)</div>
           <div class="calc-grid-3">
             <div class="calc-field">
               <label for="area66">Kv. metri (m²)</label>
