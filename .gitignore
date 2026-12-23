@@ -1,0 +1,10 @@
+node_modules/
+kraken-runs/
+marauder-runs/
+kraken-index.json
+roster-*.json
+Modelfile.queen-local
+*.png
+*.jpg
+*.jpeg
+*.webp
