@@ -12,7 +12,7 @@
       color: #f8f9fa;
       background-color: #141619;
       background-image:
-        linear-gradient(rgba(15, 17, 20, 0.32), rgba(15, 17, 20, 0.56)),
+        linear-gradient(rgba(15, 17, 20, 0.35), rgba(15, 17, 20, 0.60)),
         url('/assets/333.webp'),
         url('/assets/333.jpg'),
         url('/assets/333.png'),
@@ -35,8 +35,10 @@
       align-items: center;
       gap: 12px;
       padding: 14px 24px;
-      background: rgba(20, 22, 25, 0.92);
+      background: rgba(20, 22, 25, 0.94);
       border-bottom: 2px solid #f5b301;
+      position: relative;
+      z-index: 20;
     }
     .brand { font-weight: 900; color: #f5b301; letter-spacing: 1px; }
     nav { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
@@ -61,22 +63,33 @@
     }
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(4, minmax(180px, 1fr));
       gap: 14px;
-      max-width: 960px;
+      max-width: 1180px;
+      align-items: stretch;
     }
     .gallery img {
       width: 100%;
-      height: 200px;
+      height: 210px;
       object-fit: cover;
       border-radius: 8px;
       border: 2px solid rgba(245, 179, 1, 0.75);
       background: #141619;
       cursor: pointer;
     }
+    .gallery .card-333 {
+      grid-column: span 2;
+      height: 270px;
+      border: 3px solid #f5b301;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+    @media (max-width: 900px) {
+      .gallery { grid-template-columns: repeat(2, minmax(160px, 1fr)); }
+      .gallery .card-333 { grid-column: span 2; height: 230px; }
+    }
     .panel {
       max-width: 540px;
-      background: rgba(20, 22, 25, 0.88);
+      background: rgba(20, 22, 25, 0.90);
       border: 1px solid rgba(245, 179, 1, 0.65);
       border-radius: 10px;
       padding: 22px;
@@ -97,7 +110,7 @@
       text-align: center;
       padding: 12px;
       font-size: 0.85rem;
-      background: rgba(14, 16, 19, 0.92);
+      background: rgba(14, 16, 19, 0.94);
     }
   </style>
 </head>
@@ -106,9 +119,9 @@
   <header>
     <div class="brand">EM-NESI &amp; PUTZMAISTER</div>
     <nav>
-      <a href="#top">НАЧАЛО</a>
-      <a href="#order">ИЗКОПИ &amp; ЗАМАЗКА</a>
-      <a href="#order">ДОМАШНА РАКИЯ (52° MIN)</a>
+      <a href="#top">NACHALO</a>
+      <a href="#order">IZKOPI &amp; ZAMAZKA</a>
+      <a href="#order">DOMASHNA RAKIYA (52° MIN)</a>
       <button type="button" class="bg-btn" id="bgUploadBtn">KACHI FON (1 SNIMKA)</button>
       <input type="file" id="bgFileInput" accept="image/*" hidden />
       <a href="tel:0889166064" class="tel">0889 166 064</a>
@@ -116,22 +129,28 @@
   </header>
   <main id="top">
     <div class="gallery">
-      <img src="/assets/1.webp" alt="Снимка 1" onclick="setBg(this.src)" />
-      <img src="/assets/2.jpg" alt="Снимка 2" onclick="setBg(this.src)" />
-      <img src="/assets/3.webp" alt="Снимка 3" onclick="setBg(this.src)" />
+      <img src="/assets/1.webp" alt="EM-NESI" onclick="setBg(this.src)" />
+      <img src="/assets/2.jpg" alt="PUTZMAISTER" onclick="setBg(this.src)" />
+      <img
+        src="/assets/333.webp"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/assets/333.jpg';}else if(this.dataset.f==1){this.dataset.f=2;this.src='/assets/333.png';}else{this.src='/assets/3.webp';}"
+        alt="SNIMKA 333 (2X FORMAT)"
+        class="card-333"
+        onclick="setBg(this.src)"
+      />
     </div>
     <div class="panel" id="order">
-      <div class="kicker">Богът на замазките &amp; изкопите</div>
-      <h1>ИЗКОПИ &amp; ЗАМАЗКА • ДОМАШНА РАКИЯ 52° • БАНКЕТ ПОД НАВЕС С НАЙЛОН</h1>
-      <div class="phone-box">ТЕЛЕФОН ЗА ПОРЪЧКИ: 0889 166 064</div>
-      <a class="btn" href="tel:0889166064">ПОРЪЧАЙ ЗАМАЗКА / РАКИЯ</a>
+      <div class="kicker">Bogyt na zamazkite &amp; izkopite</div>
+      <h1>IZKOPI &amp; ZAMAZKA • DOMASHNA RAKIYA 52° • BANKET POD NAVES S NAYLON</h1>
+      <div class="phone-box">TELEFON ZA PORYCHKI: 0889 166 064</div>
+      <a class="btn" href="tel:0889166064">PORYCHAY ZAMAZKA / RAKIYA</a>
     </div>
   </main>
   <footer>&copy; 2026 ivan-severnqko-sus-golemio-kur &bull; EM-NESI &amp; PUTZMAISTER &bull; HOSTED ON RENDER</footer>
   <script>
     function setBg(url) {
       document.body.style.backgroundImage =
-        `linear-gradient(rgba(15, 17, 20, 0.32), rgba(15, 17, 20, 0.56)), url('${url}')`;
+        `linear-gradient(rgba(15, 17, 20, 0.35), rgba(15, 17, 20, 0.60)), url('${url}')`;
     }
     const savedBg = localStorage.getItem('zamazka_custom_bg');
     if (savedBg) setBg(savedBg);
