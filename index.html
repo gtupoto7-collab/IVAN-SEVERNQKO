@@ -10,12 +10,9 @@
       min-height: 100vh;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       color: #f8f9fa;
-      background-color: #141619;
-      background-image: linear-gradient(rgba(15, 17, 20, 0.35), rgba(15, 17, 20, 0.55)), url('/assets/123.jpg');
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
+      background:
+        linear-gradient(rgba(15, 17, 20, 0.55), rgba(15, 17, 20, 0.75)),
+        url('/assets/123.jpg') center/cover no-repeat fixed;
       display: flex;
       flex-direction: column;
     }
@@ -30,7 +27,7 @@
       align-items: center;
       gap: 12px;
       padding: 14px 24px;
-      background: rgba(20, 22, 25, 0.88);
+      background: rgba(20, 22, 25, 0.9);
       border-bottom: 2px solid #f5b301;
     }
     .brand { font-weight: 900; color: #f5b301; letter-spacing: 1px; }
@@ -40,16 +37,31 @@
     main {
       flex: 1;
       display: flex;
-      align-items: flex-end;
-      padding: 32px 24px;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 28px 24px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      max-width: 960px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid rgba(245, 179, 1, 0.7);
+      background: #141619;
     }
     .panel {
       max-width: 540px;
-      background: rgba(20, 22, 25, 0.82);
+      background: rgba(20, 22, 25, 0.88);
       border: 1px solid rgba(245, 179, 1, 0.65);
       border-radius: 10px;
       padding: 22px;
-      backdrop-filter: blur(4px);
     }
     .kicker { color: #f5b301; font-size: 0.85rem; font-weight: 800; text-transform: uppercase; margin-bottom: 6px; }
     h1 { font-size: 1.6rem; line-height: 1.25; margin-bottom: 12px; }
@@ -67,7 +79,7 @@
       text-align: center;
       padding: 12px;
       font-size: 0.85rem;
-      background: rgba(14, 16, 19, 0.9);
+      background: rgba(14, 16, 19, 0.92);
     }
   </style>
 </head>
@@ -83,6 +95,11 @@
     </nav>
   </header>
   <main id="top">
+    <div class="gallery">
+      <img src="/assets/1.jpg" alt="Снимка 1" onerror="this.style.display='none'" />
+      <img src="/assets/2.jpg" alt="Снимка 2" onerror="this.style.display='none'" />
+      <img src="/assets/3.jpg" alt="Снимка 3" onerror="this.style.display='none'" />
+    </div>
     <div class="panel" id="order">
       <div class="kicker">Богът на замазките &amp; изкопите</div>
       <h1>ИЗКОПИ &amp; ЗАМАЗКА • ДОМАШНА РАКИЯ 52° • БАНКЕТ ПОД НАВЕС С НАЙЛОН</h1>
