@@ -252,6 +252,19 @@
       margin-bottom: 12px;
     }
     .calc-result strong { color: #ffd43b; font-size: 1.1rem; }
+    .sub-calc {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(245, 179, 1, 0.55);
+    }
+    .sub-calc-title {
+      color: #ffd43b;
+      font-weight: 900;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
     .calc-actions {
       display: flex;
       flex-wrap: wrap;
@@ -374,6 +387,36 @@
           </div>
         </div>
         <div class="calc-result" id="calcResult"></div>
+        <div class="sub-calc" id="smetalo66">
+          <div class="sub-calc-title">OPCIQ 2 — 66 KV. M (3–12 CM, 15%+ MATERIAL DA STIGNE I DA OSTANE)</div>
+          <div class="calc-grid-3">
+            <div class="calc-field">
+              <label for="area66">Kv. metri (m²)</label>
+              <input type="number" id="area66" value="66" min="1" step="1" />
+            </div>
+            <div class="calc-field">
+              <label for="thick66">Sredna debelina (3–12 cm)</label>
+              <select id="thick66">
+                <option value="3" selected>3 cm</option>
+                <option value="4">4 cm</option>
+                <option value="5">5 cm</option>
+                <option value="6">6 cm</option>
+                <option value="8">8 cm</option>
+                <option value="10">10 cm</option>
+                <option value="12">12 cm</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="extra66">Rezerva (15%+)</label>
+              <select id="extra66">
+                <option value="15" selected>+15% (minimum)</option>
+                <option value="20">+20% (da ostane)</option>
+                <option value="25">+25% (pulen rezerv)</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-result" id="calcResult66"></div>
+        </div>
         <div class="calc-actions">
           <button type="button" class="calc-btn" id="calcBtn">SMETNI</button>
           <a class="btn" href="tel:0889166064">PORYCHAY: 0889 166 064</a>
@@ -450,6 +493,35 @@
     if (wasteEl) wasteEl.addEventListener('change', updateCalc);
     if (calcBtn) calcBtn.addEventListener('click', updateCalc);
     updateCalc();
+
+    const area66El = document.getElementById('area66');
+    const thick66El = document.getElementById('thick66');
+    const extra66El = document.getElementById('extra66');
+    const result66El = document.getElementById('calcResult66');
+
+    function updateCalc66() {
+      if (!area66El || !thick66El || !extra66El || !result66El) return;
+      const area = Math.max(0, parseFloat(area66El.value) || 0);
+      const thickCm = Math.min(12, Math.max(3, parseFloat(thick66El.value) || 3));
+      const extraPct = Math.max(15, parseFloat(extra66El.value) || 15);
+      const sandDens = Math.max(0, parseFloat(sandEl && sandEl.value) || 1.5);
+
+      const baseM3 = area * (thickCm / 100);
+      const withExtraM3 = baseM3 * (1 + extraPct / 100);
+      const sandTons = withExtraM3 * sandDens;
+
+      result66El.innerHTML =
+        `Baza (${area} m² × ${thickCm} cm): <strong>${baseM3.toFixed(2)} m³</strong><br />` +
+        `S +${extraPct}% da stigne i da ostane: <strong>${withExtraM3.toFixed(2)} m³</strong><br />` +
+        `Pqsuk (pribl.): <strong>${sandTons.toFixed(2)} t</strong> (${Math.round(sandTons * 1000)} kg)`;
+    }
+
+    if (area66El) area66El.addEventListener('input', updateCalc66);
+    if (thick66El) thick66El.addEventListener('change', updateCalc66);
+    if (extra66El) extra66El.addEventListener('change', updateCalc66);
+    if (sandEl) sandEl.addEventListener('input', updateCalc66);
+    updateCalc66();
+
   </script>
 </body>
 </html>
