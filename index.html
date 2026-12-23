@@ -306,6 +306,101 @@
       font-weight: 900;
       cursor: pointer;
     }
+
+    /* === ANDROID + IOS POLISH === */
+    :root {
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      padding-bottom: calc(74px + var(--safe-bottom));
+      -webkit-tap-highlight-color: rgba(245, 179, 1, 0.25);
+    }
+    .hazard { padding-top: var(--safe-top); }
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    nav a, nav button, .btn, .calc-btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card, .panel, .smetalo-box, .cyber-red-box {
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .calc-field input, .calc-field select {
+      min-height: 44px;
+      font-size: 16px; /* предотвратява авто-zoom в iOS Safari */
+      border-radius: 10px;
+    }
+    .mobile-dock {
+      display: none;
+    }
+    @media (max-width: 780px) {
+      header {
+        padding: 10px 14px;
+      }
+      nav {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        gap: 8px;
+        padding-bottom: 4px;
+      }
+      nav::-webkit-scrollbar { display: none; }
+      nav a, nav button { flex: 0 0 auto; white-space: nowrap; font-size: 0.82rem; padding: 8px 12px; }
+      .hero-banner { padding: 14px 14px 0; }
+      .hero-title { display: block; width: 100%; text-align: center; border-radius: 14px; }
+      main { padding: 14px 14px 20px; gap: 16px; }
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .card img, .card-333 img { height: 165px; }
+      .card-photo-only img { min-height: 165px; }
+      .panel, .smetalo-box, .cyber-red-box { padding: 16px; }
+      .mobile-dock {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        padding: 8px 12px calc(8px + var(--safe-bottom));
+        background: rgba(14, 16, 20, 0.94);
+        border-top: 2px solid #f5b301;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      .mobile-dock a, .mobile-dock button {
+        min-height: 44px;
+        border-radius: 12px;
+        font-weight: 900;
+        font-size: 0.85rem;
+        text-decoration: none;
+        border: 1px solid rgba(245, 179, 1, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .dock-call { background: #f5b301; color: #000; border-color: #f5b301 !important; }
+      .dock-calc { background: #22262e; color: #ffd43b; }
+      .dock-bg { background: #3a0c12; color: #ff9a9a; border-color: #ff4d4d !important; }
+    }
+
     footer {
       text-align: center;
       padding: 12px;
@@ -460,6 +555,13 @@
       </div>
     </div>
   </main>
+
+  <div class="mobile-dock" aria-label="Бързо меню телефон">
+    <a class="dock-call" href="tel:0889166064">0889 166 064</a>
+    <a class="dock-calc" href="#smetalo">СМЕТАЛО</a>
+    <button type="button" class="dock-bg" onclick="document.getElementById('bgUploadBtn').click()">ФОН</button>
+  </div>
+
   <footer>&copy; 2026 Иван Северняка от големия кур от даскалово &bull; EM-NESI &amp; PUTZMAISTER &bull; HOSTED ON RENDER</footer>
   <script>
     function setBg(url) {
@@ -512,6 +614,11 @@
       if (price > 0) {
         html += `<br />Orientirovychna suma: <strong>${cost.toFixed(2)}</strong>`;
       }
+
+      const bag25 = Math.ceil((totalM3 * 300) / 25);
+      const bag40 = Math.ceil((totalM3 * 300) / 40);
+      html += `<br /><span style="color:#cbd5e1;font-size:0.86rem;">Ориентир цимент (при ~300 kg/m³): ~${bag25} чувала (25 kg) или ~${bag40} чувала (40 kg)</span>`;
+
       resultEl.innerHTML = html;
     }
 
