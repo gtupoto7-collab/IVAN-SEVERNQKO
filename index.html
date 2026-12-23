@@ -54,9 +54,7 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .hero-banner {
-      padding: 18px 24px 0;
-    }
+    .hero-banner { padding: 18px 24px 0; }
     .hero-title {
       display: inline-block;
       background: rgba(15, 17, 20, 0.92);
@@ -101,25 +99,15 @@
       display: block;
       background: #0d0f12;
     }
-    .card-jovane img {
-      object-fit: contain;
-      padding: 4px;
-    }
-    .card-photo-only {
-      border: 2px solid rgba(245, 179, 1, 0.65);
-    }
-    .card-photo-only img {
-      height: 100%;
-      min-height: 210px;
-    }
+    .card-jovane img { object-fit: contain; padding: 4px; }
+    .card-photo-only { border: 2px solid rgba(245, 179, 1, 0.65); }
+    .card-photo-only img { height: 100%; min-height: 210px; }
     .card-333 {
       grid-column: span 2;
       border: 3px solid #f5b301;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
     }
-    .card-333 img {
-      height: 260px;
-    }
+    .card-333 img { height: 260px; }
     .cap-top, .cap-bottom {
       padding: 8px 10px;
       text-align: center;
@@ -136,8 +124,13 @@
       .gallery { grid-template-columns: repeat(2, minmax(160px, 1fr)); }
       .card-333 { grid-column: span 2; }
     }
+    .bottom-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 680px;
+    }
     .panel {
-      max-width: 560px;
       background: rgba(20, 22, 25, 0.90);
       border: 1px solid rgba(245, 179, 1, 0.65);
       border-radius: 10px;
@@ -156,6 +149,42 @@
       border-radius: 7px;
       text-decoration: none;
       letter-spacing: 0.5px;
+    }
+    .cyber-red-box {
+      position: relative;
+      overflow: hidden;
+      border: 3px solid #ff2a2a;
+      border-radius: 10px;
+      padding: 18px 20px;
+      background:
+        linear-gradient(135deg, rgba(145, 10, 18, 0.92), rgba(40, 4, 8, 0.95));
+      box-shadow: 0 10px 28px rgba(255, 0, 0, 0.25);
+    }
+    .cyber-red-top {
+      font-weight: 900;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      color: #fff;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+      text-shadow: 0 0 10px rgba(255, 90, 90, 0.75);
+    }
+    .cyber-code-bg {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: #ff9a9a;
+      background: rgba(10, 0, 2, 0.65);
+      border: 1px dashed rgba(255, 90, 90, 0.55);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      word-break: break-all;
+    }
+    .cyber-red-gift {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #ffd43b;
     }
     footer {
       text-align: center;
@@ -216,11 +245,19 @@
       </div>
     </div>
 
-    <div class="panel" id="order">
-      <div class="kicker">Богът на замазките &amp; изкопите</div>
-      <h2>ИЗКОПИ &amp; ЗАМАЗКА • ДОМАШНА РАКИЯ 52° • БАНКЕТ ПОД НАВЕС С НАЙЛОН</h2>
-      <div class="phone-box">ТЕЛЕФОН ЗА ПОРЪЧКИ (ЗАМАЗКА / РАКИЯ / ГОЛЯМ КУР): 0889 166 064</div>
-      <a class="btn" href="tel:0889166064">0889 166 064</a>
+    <div class="bottom-stack">
+      <div class="panel" id="order">
+        <div class="kicker">Богът на замазките &amp; изкопите</div>
+        <h2>ИЗКОПИ &amp; ЗАМАЗКА • ДОМАШНА РАКИЯ 52° • БАНКЕТ ПОД НАВЕС С НАЙЛОН</h2>
+        <div class="phone-box">ТЕЛЕФОН ЗА ПОРЪЧКИ: 0889 166 064</div>
+        <a class="btn" href="tel:0889166064">0889 166 064</a>
+      </div>
+
+      <div class="cyber-red-box">
+        <div class="cyber-red-top">ВАНКО — СПЕЦИАЛЕН КИБЕР ПОЗДРАВ</div>
+        <div class="cyber-code-bg">01010110 01000001 01001110 01001011 01001111 // SYS_GIFT: DAN-KO -> VANKO // RAKIYA_52_DEG // NYLON_SHED_PROTOCOL_ACTIVE</div>
+        <div class="cyber-red-gift">Специален подарък от Данко за Ванко за новогодишните, коледни и великденски празници.</div>
+      </div>
     </div>
   </main>
   <footer>&copy; 2026 Иван Северняка от големия кур от даскалово &bull; EM-NESI &amp; PUTZMAISTER &bull; HOSTED ON RENDER</footer>
