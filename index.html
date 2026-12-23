@@ -12,7 +12,7 @@
       color: #f8f9fa;
       background-color: #141619;
       background-image:
-        linear-gradient(rgba(15, 17, 20, 0.35), rgba(15, 17, 20, 0.60)),
+        linear-gradient(rgba(15, 17, 20, 0.35), rgba(15, 17, 20, 0.62)),
         url('/assets/333.webp'),
         url('/assets/333.jpg'),
         url('/assets/333.png'),
@@ -63,29 +63,61 @@
     }
     .gallery {
       display: grid;
-      grid-template-columns: repeat(4, minmax(180px, 1fr));
+      grid-template-columns: repeat(5, minmax(170px, 1fr));
       gap: 14px;
-      max-width: 1180px;
+      max-width: 1320px;
       align-items: stretch;
     }
-    .gallery img {
+    .card {
+      background: rgba(20, 22, 25, 0.9);
+      border: 2px solid rgba(245, 179, 1, 0.8);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .card img {
       width: 100%;
       height: 210px;
       object-fit: cover;
-      border-radius: 8px;
-      border: 2px solid rgba(245, 179, 1, 0.75);
-      background: #141619;
-      cursor: pointer;
+      display: block;
+      background: #0d0f12;
     }
-    .gallery .card-333 {
+    .card-jovane img {
+      object-fit: contain;
+      padding: 4px;
+    }
+    .card-photo-only {
+      border: 2px solid rgba(245, 179, 1, 0.65);
+    }
+    .card-photo-only img {
+      height: 100%;
+      min-height: 210px;
+    }
+    .card-333 {
       grid-column: span 2;
-      height: 270px;
       border: 3px solid #f5b301;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
     }
-    @media (max-width: 900px) {
+    .card-333 img {
+      height: 260px;
+    }
+    .cap-top, .cap-bottom {
+      padding: 8px 10px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      background: rgba(15, 17, 20, 0.95);
+      color: #ffd43b;
+    }
+    .cap-top { border-bottom: 1px solid rgba(245, 179, 1, 0.5); }
+    .cap-bottom { border-top: 1px solid rgba(245, 179, 1, 0.5); }
+    @media (max-width: 1024px) {
       .gallery { grid-template-columns: repeat(2, minmax(160px, 1fr)); }
-      .gallery .card-333 { grid-column: span 2; height: 230px; }
+      .card-333 { grid-column: span 2; }
     }
     .panel {
       max-width: 540px;
@@ -119,9 +151,9 @@
   <header>
     <div class="brand">EM-NESI &amp; PUTZMAISTER</div>
     <nav>
-      <a href="#top">NACHALO</a>
-      <a href="#order">IZKOPI &amp; ZAMAZKA</a>
-      <a href="#order">DOMASHNA RAKIYA (52° MIN)</a>
+      <a href="#top">НАЧАЛО</a>
+      <a href="#order">ИЗКОПИ &amp; ЗАМАЗКА</a>
+      <a href="#order">ДОМАШНА РАКИЯ (52° MIN)</a>
       <button type="button" class="bg-btn" id="bgUploadBtn">KACHI FON (1 SNIMKA)</button>
       <input type="file" id="bgFileInput" accept="image/*" hidden />
       <a href="tel:0889166064" class="tel">0889 166 064</a>
@@ -129,28 +161,46 @@
   </header>
   <main id="top">
     <div class="gallery">
-      <img src="/assets/1.webp" alt="EM-NESI" onclick="setBg(this.src)" />
-      <img src="/assets/2.jpg" alt="PUTZMAISTER" onclick="setBg(this.src)" />
-      <img
-        src="/assets/333.webp"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/assets/333.jpg';}else if(this.dataset.f==1){this.dataset.f=2;this.src='/assets/333.png';}else{this.src='/assets/3.webp';}"
-        alt="SNIMKA 333 (2X FORMAT)"
-        class="card-333"
-        onclick="setBg(this.src)"
-      />
+      <div class="card" onclick="setBg(this.querySelector('img').src)">
+        <img src="/assets/1.webp" alt="Дарко" />
+        <div class="cap-bottom">уебсайт</div>
+      </div>
+
+      <div class="card card-jovane" onclick="setBg(this.querySelector('img').src)">
+        <img src="/assets/2.jpg" alt="Йованецо" />
+        <div class="cap-bottom">изпълнителен директор на сайта</div>
+      </div>
+
+      <div class="card card-photo-only" onclick="setBg(this.querySelector('img').src)">
+        <img
+          src="/assets/4.jpg"
+          onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/assets/4.webp';}else if(this.dataset.f==1){this.dataset.f=2;this.src='/assets/photo_2026-12-23_05-13-51.jpg';}else{this.src='/assets/123.webp';}"
+          alt="Снимка"
+        />
+      </div>
+
+      <div class="card card-333" onclick="setBg(this.querySelector('img').src)">
+        <div class="cap-top">официал банкет</div>
+        <img
+          src="/assets/333.webp"
+          onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/assets/333.jpg';}else if(this.dataset.f==1){this.dataset.f=2;this.src='/assets/333.png';}else{this.src='/assets/3.webp';}"
+          alt="Снимка 333"
+        />
+      </div>
     </div>
+
     <div class="panel" id="order">
-      <div class="kicker">Bogyt na zamazkite &amp; izkopite</div>
-      <h1>IZKOPI &amp; ZAMAZKA • DOMASHNA RAKIYA 52° • BANKET POD NAVES S NAYLON</h1>
-      <div class="phone-box">TELEFON ZA PORYCHKI: 0889 166 064</div>
-      <a class="btn" href="tel:0889166064">PORYCHAY ZAMAZKA / RAKIYA</a>
+      <div class="kicker">Богът на замазките &amp; изкопите</div>
+      <h1>ИЗКОПИ &amp; ЗАМАЗКА • ДОМАШНА РАКИЯ 52° • БАНКЕТ ПОД НАВЕС С НАЙЛОН</h1>
+      <div class="phone-box">ТЕЛЕФОН ЗА ПОРЪЧКИ: 0889 166 064</div>
+      <a class="btn" href="tel:0889166064">ПОРЪЧАЙ ЗАМАЗКА / РАКИЯ</a>
     </div>
   </main>
   <footer>&copy; 2026 ivan-severnqko-sus-golemio-kur &bull; EM-NESI &amp; PUTZMAISTER &bull; HOSTED ON RENDER</footer>
   <script>
     function setBg(url) {
       document.body.style.backgroundImage =
-        `linear-gradient(rgba(15, 17, 20, 0.35), rgba(15, 17, 20, 0.60)), url('${url}')`;
+        `linear-gradient(rgba(15, 17, 20, 0.35), rgba(15, 17, 20, 0.62)), url('${url}')`;
     }
     const savedBg = localStorage.getItem('zamazka_custom_bg');
     if (savedBg) setBg(savedBg);
