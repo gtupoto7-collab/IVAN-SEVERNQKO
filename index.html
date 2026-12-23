@@ -124,11 +124,20 @@
       .gallery { grid-template-columns: repeat(2, minmax(160px, 1fr)); }
       .card-333 { grid-column: span 2; }
     }
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 1.15fr) minmax(320px, 0.85fr);
+      gap: 18px;
+      max-width: 1220px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
     .bottom-stack {
       display: flex;
       flex-direction: column;
       gap: 16px;
-      max-width: 680px;
     }
     .panel {
       background: rgba(20, 22, 25, 0.90);
@@ -156,8 +165,7 @@
       border: 3px solid #ff2a2a;
       border-radius: 10px;
       padding: 18px 20px;
-      background:
-        linear-gradient(135deg, rgba(145, 10, 18, 0.92), rgba(40, 4, 8, 0.95));
+      background: linear-gradient(135deg, rgba(145, 10, 18, 0.92), rgba(40, 4, 8, 0.95));
       box-shadow: 0 10px 28px rgba(255, 0, 0, 0.25);
     }
     .cyber-red-top {
@@ -185,6 +193,70 @@
       font-weight: 800;
       font-size: 0.95rem;
       color: #ffd43b;
+    }
+    .smetalo-box {
+      background: rgba(16, 19, 23, 0.94);
+      border: 2px solid #f5b301;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+    .smetalo-title {
+      color: #f5b301;
+      font-weight: 900;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 0.6px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .calc-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffd43b;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .calc-field input, .calc-field select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(245, 179, 1, 0.6);
+      background: #0d0f12;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .calc-result {
+      background: rgba(245, 179, 1, 0.12);
+      border: 1px solid #f5b301;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-weight: 800;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .calc-result strong { color: #ffd43b; font-size: 1.1rem; }
+    .calc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .calc-btn {
+      background: #f5b301;
+      color: #000;
+      border: none;
+      border-radius: 7px;
+      padding: 10px 16px;
+      font-weight: 900;
+      cursor: pointer;
     }
     footer {
       text-align: center;
@@ -245,18 +317,54 @@
       </div>
     </div>
 
-    <div class="bottom-stack">
-      <div class="panel" id="order">
-        <div class="kicker">Богът на замазките &amp; изкопите</div>
-        <h2>ИЗКОПИ &amp; ЗАМАЗКА • ДОМАШНА РАКИЯ 52° • БАНКЕТ ПОД НАВЕС С НАЙЛОН</h2>
-        <div class="phone-box">ТЕЛЕФОН ЗА ПОРЪЧКИ: 0889 166 064</div>
-        <a class="btn" href="tel:0889166064">0889 166 064</a>
+    <div class="bottom-grid">
+      <div class="bottom-stack">
+        <div class="panel" id="order">
+          <div class="kicker">Богът на замазките &amp; изкопите</div>
+          <h2>ИЗКОПИ &amp; ЗАМАЗКА • ДОМАШНА РАКИЯ 52° • БАНКЕТ ПОД НАВЕС С НАЙЛОН</h2>
+          <div class="phone-box">ТЕЛЕФОН ЗА ПОРЪЧКИ: 0889 166 064</div>
+          <a class="btn" href="tel:0889166064">0889 166 064</a>
+        </div>
+
+        <div class="cyber-red-box">
+          <div class="cyber-red-top">ВАНКО — СПЕЦИАЛЕН КИБЕР ПОЗДРАВ</div>
+          <div class="cyber-code-bg">01010110 01000001 01001110 01001011 01001111 // SYS_GIFT: DAN-KO -> VANKO // RAKIYA_52_DEG // NYLON_SHED_PROTOCOL_ACTIVE</div>
+          <div class="cyber-red-gift">Специален подарък от Данко за Ванко за новогодишните, коледни и великденски празници.</div>
+        </div>
       </div>
 
-      <div class="cyber-red-box">
-        <div class="cyber-red-top">ВАНКО — СПЕЦИАЛЕН КИБЕР ПОЗДРАВ</div>
-        <div class="cyber-code-bg">01010110 01000001 01001110 01001011 01001111 // SYS_GIFT: DAN-KO -> VANKO // RAKIYA_52_DEG // NYLON_SHED_PROTOCOL_ACTIVE</div>
-        <div class="cyber-red-gift">Специален подарък от Данко за Ванко за новогодишните, коледни и великденски празници.</div>
+      <div class="smetalo-box" id="smetalo">
+        <div class="smetalo-title">СМЕТАЛО — ЗАМАЗКА / БЕТОН (m³)</div>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="areaInput">Площ (m²)</label>
+            <input type="number" id="areaInput" value="100" min="0.1" step="0.1" />
+          </div>
+          <div class="calc-field">
+            <label for="thickInput">Дебелина (cm)</label>
+            <input type="number" id="thickInput" value="4" min="0.5" step="0.5" />
+          </div>
+          <div class="calc-field">
+            <label for="wasteSelect">Запас / фири за фирмата</label>
+            <select id="wasteSelect">
+              <option value="0" selected>0% (точен обем)</option>
+              <option value="5">+5% (стандартен запас)</option>
+              <option value="10">+10% (неравности)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="priceInput">Цена за 1 m³ (лв / €)</label>
+            <input type="number" id="priceInput" value="0" min="0" step="1" />
+          </div>
+        </div>
+        <div class="calc-result" id="calcResult">
+          Точен обем: <strong>4.00 m³</strong><br />
+          С запас: <strong>4.00 m³</strong>
+        </div>
+        <div class="calc-actions">
+          <button type="button" class="calc-btn" id="calcBtn">СМЕТНИ</button>
+          <a class="btn" href="tel:0889166064">ПОРЪЧАЙ: 0889 166 064</a>
+        </div>
       </div>
     </div>
   </main>
@@ -282,6 +390,36 @@
       };
       reader.readAsDataURL(file);
     });
+
+    const areaEl = document.getElementById('areaInput');
+    const thickEl = document.getElementById('thickInput');
+    const wasteEl = document.getElementById('wasteSelect');
+    const priceEl = document.getElementById('priceInput');
+    const resultEl = document.getElementById('calcResult');
+    const calcBtn = document.getElementById('calcBtn');
+
+    function updateCalc() {
+      const area = Math.max(0, parseFloat(areaEl.value) || 0);
+      const thickCm = Math.max(0, parseFloat(thickEl.value) || 0);
+      const wastePct = Math.max(0, parseFloat(wasteEl.value) || 0);
+      const price = Math.max(0, parseFloat(priceEl.value) || 0);
+
+      const exactM3 = area * (thickCm / 100);
+      const totalM3 = exactM3 * (1 + wastePct / 100);
+      const cost = totalM3 * price;
+
+      let html = `Точен обем (${area} m² × ${thickCm} cm): <strong>${exactM3.toFixed(2)} m³</strong><br />`;
+      html += `За поръчка (${wastePct}% запас): <strong>${totalM3.toFixed(2)} m³</strong>`;
+      if (price > 0) {
+        html += `<br />Ориентировъчна сума: <strong>${cost.toFixed(2)}</strong>`;
+      }
+      resultEl.innerHTML = html;
+    }
+
+    [areaEl, thickEl, wasteEl, priceEl].forEach((el) => el.addEventListener('input', updateCalc));
+    wasteEl.addEventListener('change', updateCalc);
+    calcBtn.addEventListener('click', updateCalc);
+    updateCalc();
   </script>
 </body>
 </html>
