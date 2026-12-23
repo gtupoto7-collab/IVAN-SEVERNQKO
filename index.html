@@ -421,6 +421,42 @@
       .dock-bg { background: #3a0c12; color: #ff9a9a; border-color: #ff4d4d !important; }
     }
 
+
+    .bottom-video-wrap {
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto 18px;
+      padding: 0 24px;
+    }
+    .bottom-video-card {
+      background: rgba(14, 16, 20, 0.94);
+      border: 2px solid #f5b301;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+    .bottom-video-title {
+      color: #ffd43b;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .bottom-video-card video {
+      width: 100%;
+      max-height: 460px;
+      border-radius: 12px;
+      display: block;
+      background: #000;
+      object-fit: cover;
+    }
+    @media (max-width: 780px) {
+      .bottom-video-wrap { padding: 0 14px; margin-bottom: 14px; }
+      .bottom-video-card video { max-height: 280px; }
+      body { padding-bottom: calc(92px + var(--safe-bottom)); }
+    }
+
     footer {
       text-align: center;
       padding: 12px;
@@ -575,6 +611,14 @@
       </div>
     </div>
   </main>
+
+
+  <section class="bottom-video-wrap" id="video-nonstop" aria-label="Video 1.mp4 non-stop">
+    <div class="bottom-video-card">
+      <div class="bottom-video-title">1.MP4 — NON-STOP</div>
+      <video src="/assets/1.mp4" autoplay loop muted playsinline controls preload="metadata"></video>
+    </div>
+  </section>
 
   <div class="mobile-dock" aria-label="Бързо меню телефон">
     <a class="dock-call" href="tel:0889166064">0889 166 064</a>
