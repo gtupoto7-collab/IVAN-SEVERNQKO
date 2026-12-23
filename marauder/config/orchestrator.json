@@ -1,0 +1,30 @@
+{
+  "system": "MARAUDER-KRAKEN",
+  "version": "3.0",
+  "workspace_target_gb": 1000,
+  "model_storage_target_gb": 150,
+  "execution": {
+    "mode": "sequential",
+    "max_active_models": 1,
+    "prefer_remote_large_models": true,
+    "local_memory_policy": "minimal"
+  },
+  "agents": {
+    "marauder": "coordinator",
+    "kraken": "executor",
+    "coder": "programming",
+    "reasoner": "planning",
+    "security": "defensive_auditing",
+    "research": "analysis"
+  },
+  "providers": {
+    "ollama_local": {
+      "enabled": true,
+      "url": "http://127.0.0.1:11434"
+    },
+    "ollama_remote": {
+      "enabled": false,
+      "url": ""
+    }
+  }
+}

@@ -1,10 +1,9 @@
-node_modules/
+.venv-verify/
+.ruff_cache/
+data/
+logs/
 kraken-runs/
 marauder-runs/
-kraken-index.json
-roster-*.json
-Modelfile.queen-local
-*.png
-*.jpg
-*.jpeg
-*.webp
+*.backup.*
+*.bak.*
+*.log

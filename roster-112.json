@@ -1,0 +1,310 @@
+{
+  "orchestrator": "marauder-boomkillshot-quantium:3.2",
+  "exportedAt": "2026-12-23T06:28:25.895Z",
+  "totalCatalogSize": 112,
+  "filters": {
+    "domains": [
+      "backend",
+      "security",
+      "devops"
+    ]
+  },
+  "count": 29,
+  "countsByDomain": {
+    "backend": 10,
+    "security": 10,
+    "devops": 9
+  },
+  "roles": [
+    {
+      "id": "LRBKS-002",
+      "name": "backend_planner",
+      "domain": "backend",
+      "mode": "planner",
+      "model": "marauder-coder-lite:latest",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-004",
+      "name": "security_planner",
+      "domain": "security",
+      "mode": "planner",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-005",
+      "name": "devops_planner",
+      "domain": "devops",
+      "mode": "planner",
+      "model": "marauder-1gb:latest",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-014",
+      "name": "backend_builder",
+      "domain": "backend",
+      "mode": "builder",
+      "model": "marauder-coder-lite:latest",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-016",
+      "name": "security_builder",
+      "domain": "security",
+      "mode": "builder",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-017",
+      "name": "devops_builder",
+      "domain": "devops",
+      "mode": "builder",
+      "model": "marauder-1gb:latest",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-026",
+      "name": "backend_auditor",
+      "domain": "backend",
+      "mode": "auditor",
+      "model": "marauder-coder-lite:latest",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.1
+    },
+    {
+      "id": "LRBKS-028",
+      "name": "security_auditor",
+      "domain": "security",
+      "mode": "auditor",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.1
+    },
+    {
+      "id": "LRBKS-029",
+      "name": "devops_auditor",
+      "domain": "devops",
+      "mode": "auditor",
+      "model": "marauder-boomkillshot-quantium:3.2",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.1
+    },
+    {
+      "id": "LRBKS-038",
+      "name": "backend_optimizer",
+      "domain": "backend",
+      "mode": "optimizer",
+      "model": "marauder-coder-lite:latest",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-040",
+      "name": "security_optimizer",
+      "domain": "security",
+      "mode": "optimizer",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-041",
+      "name": "devops_optimizer",
+      "domain": "devops",
+      "mode": "optimizer",
+      "model": "marauder-1gb:latest",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-050",
+      "name": "backend_critic",
+      "domain": "backend",
+      "mode": "critic",
+      "model": "marauder-coder-lite:latest",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-052",
+      "name": "security_critic",
+      "domain": "security",
+      "mode": "critic",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-053",
+      "name": "devops_critic",
+      "domain": "devops",
+      "mode": "critic",
+      "model": "marauder-1gb:latest",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-062",
+      "name": "backend_patcher",
+      "domain": "backend",
+      "mode": "patcher",
+      "model": "marauder-coder-lite:latest",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-064",
+      "name": "security_patcher",
+      "domain": "security",
+      "mode": "patcher",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-065",
+      "name": "devops_patcher",
+      "domain": "devops",
+      "mode": "patcher",
+      "model": "marauder-coder-lite:latest",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-074",
+      "name": "backend_verifier",
+      "domain": "backend",
+      "mode": "verifier",
+      "model": "marauder-coder-lite:latest",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.1
+    },
+    {
+      "id": "LRBKS-076",
+      "name": "security_verifier",
+      "domain": "security",
+      "mode": "verifier",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.1
+    },
+    {
+      "id": "LRBKS-077",
+      "name": "devops_verifier",
+      "domain": "devops",
+      "mode": "verifier",
+      "model": "marauder-boomkillshot-quantium:3.2",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.1
+    },
+    {
+      "id": "LRBKS-086",
+      "name": "backend_integrator",
+      "domain": "backend",
+      "mode": "integrator",
+      "model": "marauder-coder-lite:latest",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-088",
+      "name": "security_integrator",
+      "domain": "security",
+      "mode": "integrator",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-089",
+      "name": "devops_integrator",
+      "domain": "devops",
+      "mode": "integrator",
+      "model": "marauder-1gb:latest",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-098",
+      "name": "backend_packager",
+      "domain": "backend",
+      "mode": "packager",
+      "model": "marauder-coder-lite:latest",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-100",
+      "name": "security_packager",
+      "domain": "security",
+      "mode": "packager",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-101",
+      "name": "devops_packager",
+      "domain": "devops",
+      "mode": "packager",
+      "model": "marauder-1gb:latest",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-110",
+      "name": "backend_relayer",
+      "domain": "backend",
+      "mode": "relayer",
+      "model": "marauder-coder-lite:latest",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-112",
+      "name": "security_relayer",
+      "domain": "security",
+      "mode": "relayer",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    }
+  ]
+}

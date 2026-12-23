@@ -1,0 +1,174 @@
+{
+  "system": "MARAUDER-BOOMKILLSHOT QUANTIUM 3.2",
+  "runtime": {
+    "maxLoadedModels": 1,
+    "numParallel": 1,
+    "keepAlive": 0,
+    "defaultNumCtx": 2048,
+    "heavyNumCtx": 2048,
+    "maxRolesPerRun": 4,
+    "maxContextChars": 4000,
+    "requireHumanApprovalForExternal": true
+  },
+  "roles": {
+    "KRAKEN-MASTER": "qwen2.5:0.5b",
+    "KRAKEN-REASONER": "deepseek-r1:1.5b",
+    "KRAKEN-CODER": "qwen2.5-coder:1.5b",
+    "KRAKEN-VALIDATOR": "qwen2.5-coder:1.5b",
+    "KRAKEN-SECURITY": "deepseek-r1:1.5b",
+    "KRAKEN-AUDITOR": "qwen2.5-coder:1.5b",
+    "KRAKEN-FORENSICS": "qwen2.5:0.5b",
+    "KRAKEN-THREAT-INTEL": "deepseek-r1:1.5b",
+    "KRAKEN-DEFENDER": "qwen2.5:0.5b",
+    "KRAKEN-REPORTER": "deterministic-json"
+  },
+  "routes": [
+    {
+      "intent": "code_patch",
+      "matchAny": [
+        "middleware",
+        "endpoint",
+        "refactor",
+        "bug",
+        "script",
+        "функция",
+        "код"
+      ],
+      "chain": [
+        "KRAKEN-MASTER",
+        "KRAKEN-CODER",
+        "KRAKEN-AUDITOR",
+        "KRAKEN-VALIDATOR"
+      ]
+    },
+    {
+      "intent": "security_review",
+      "matchAny": [
+        "path traversal",
+        "auth",
+        "jwt",
+        "csp",
+        "rate limit",
+        "одит",
+        "уязвимост"
+      ],
+      "chain": [
+        "KRAKEN-MASTER",
+        "KRAKEN-SECURITY",
+        "KRAKEN-DEFENDER",
+        "KRAKEN-REPORTER"
+      ]
+    },
+    {
+      "intent": "log_triage",
+      "matchAny": [
+        "error",
+        "traceback",
+        "502",
+        "429",
+        "syslog",
+        "journalctl",
+        "лог"
+      ],
+      "chain": [
+        "KRAKEN-MASTER",
+        "KRAKEN-FORENSICS",
+        "KRAKEN-DEFENDER"
+      ]
+    },
+    {
+      "intent": "threat_brief",
+      "matchAny": [
+        "cve",
+        "advisory",
+        "ioc",
+        "mitre",
+        "заплаха"
+      ],
+      "chain": [
+        "KRAKEN-MASTER",
+        "KRAKEN-THREAT-INTEL",
+        "KRAKEN-REPORTER"
+      ]
+    },
+    {
+      "intent": "quantum_cloud",
+      "isolated": true,
+      "optInFlag": "--quantum-cloud",
+      "matchAny": [
+        "qpu",
+        "quantum circuit",
+        "qubit",
+        "ansatz",
+        "shots",
+        "квантова схема"
+      ],
+      "chain": [
+        "KRAKEN-MASTER",
+        "KRAKEN-QUANTUM",
+        "KRAKEN-VALIDATOR",
+        "KRAKEN-REPORTER"
+      ]
+    }
+  ],
+  "fallbackChain": [
+    "KRAKEN-MASTER",
+    "KRAKEN-REASONER",
+    "KRAKEN-REPORTER"
+  ],
+  "escalations": {
+    "onTestFail": [
+      "KRAKEN-FORENSICS",
+      "KRAKEN-REASONER",
+      "KRAKEN-CODER"
+    ],
+    "onHeavyRamOnly": "qwen2.5:7b"
+  },
+  "quantumCloud": {
+    "enabled": false,
+    "autoConnect": false,
+    "autoDispatch": false,
+    "requireHumanApproval": true,
+    "fallbackToLocalSimulatorOnly": true,
+    "budgets": {
+      "maxShotsPerJob": 1024,
+      "maxUsdPerRun": 1,
+      "maxMonthlyUsd": 10
+    },
+    "providers": [
+      {
+        "id": "provider-1",
+        "enabled": false,
+        "mode": "manual-approval"
+      },
+      {
+        "id": "provider-2",
+        "enabled": false,
+        "mode": "manual-approval"
+      },
+      {
+        "id": "provider-3",
+        "enabled": false,
+        "mode": "manual-approval"
+      },
+      {
+        "id": "provider-4",
+        "enabled": false,
+        "mode": "manual-approval"
+      },
+      {
+        "id": "provider-5",
+        "enabled": false,
+        "mode": "manual-approval"
+      }
+    ],
+    "auditLogDir": "data/audit-logs/quantum"
+  },
+  "mission": {
+    "primaryGoal": "authorized-security-and-code-orchestration",
+    "defaultOrchestration": "local-ollama-sequential",
+    "quantumMode": "opt-in-gated",
+    "moduleLifecycle": "disable-and-archive-only",
+    "allowAutoDeleteModules": false
+  }
+}

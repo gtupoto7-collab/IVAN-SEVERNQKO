@@ -1,0 +1,116 @@
+{
+  "orchestrator": "marauder-boomkillshot-quantium:3.2",
+  "exportedAt": "2026-12-23T06:28:25.751Z",
+  "totalCatalogSize": 112,
+  "filters": {
+    "domains": [
+      "security"
+    ]
+  },
+  "count": 10,
+  "countsByDomain": {
+    "security": 10
+  },
+  "roles": [
+    {
+      "id": "LRBKS-004",
+      "name": "security_planner",
+      "domain": "security",
+      "mode": "planner",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-016",
+      "name": "security_builder",
+      "domain": "security",
+      "mode": "builder",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-028",
+      "name": "security_auditor",
+      "domain": "security",
+      "mode": "auditor",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.1
+    },
+    {
+      "id": "LRBKS-040",
+      "name": "security_optimizer",
+      "domain": "security",
+      "mode": "optimizer",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-052",
+      "name": "security_critic",
+      "domain": "security",
+      "mode": "critic",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-064",
+      "name": "security_patcher",
+      "domain": "security",
+      "mode": "patcher",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-076",
+      "name": "security_verifier",
+      "domain": "security",
+      "mode": "verifier",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.1
+    },
+    {
+      "id": "LRBKS-088",
+      "name": "security_integrator",
+      "domain": "security",
+      "mode": "integrator",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-100",
+      "name": "security_packager",
+      "domain": "security",
+      "mode": "packager",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    },
+    {
+      "id": "LRBKS-112",
+      "name": "security_relayer",
+      "domain": "security",
+      "mode": "relayer",
+      "model": "qwen2.5:1.5b",
+      "num_ctx": 2048,
+      "num_predict": 500,
+      "temperature": 0.25
+    }
+  ]
+}
