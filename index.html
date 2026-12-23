@@ -10,9 +10,12 @@
       min-height: 100vh;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       color: #f8f9fa;
-      background:
-        linear-gradient(rgba(15, 17, 20, 0.55), rgba(15, 17, 20, 0.75)),
-        url('/assets/123.jpg') center/cover no-repeat fixed;
+      background-color: #141619;
+      background-image: linear-gradient(rgba(15, 17, 20, 0.45), rgba(15, 17, 20, 0.65)), url('/assets/123.webp');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
       display: flex;
       flex-direction: column;
     }
@@ -31,9 +34,18 @@
       border-bottom: 2px solid #f5b301;
     }
     .brand { font-weight: 900; color: #f5b301; letter-spacing: 1px; }
-    nav { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
     nav a { color: #f8f9fa; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
     .tel { background: #f5b301; color: #000; padding: 7px 14px; border-radius: 6px; font-weight: 900; text-decoration: none; }
+    .bg-btn {
+      background: #2b2f36;
+      color: #ffd43b;
+      border: 1px solid #f5b301;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+    }
     main {
       flex: 1;
       display: flex;
@@ -53,8 +65,9 @@
       height: 200px;
       object-fit: cover;
       border-radius: 8px;
-      border: 2px solid rgba(245, 179, 1, 0.7);
+      border: 2px solid rgba(245, 179, 1, 0.75);
       background: #141619;
+      cursor: pointer;
     }
     .panel {
       max-width: 540px;
@@ -88,25 +101,49 @@
   <header>
     <div class="brand">EM-NESI &amp; PUTZMAISTER</div>
     <nav>
-      <a href="#top">НАЧАЛО</a>
-      <a href="#order">ИЗКОПИ &amp; ЗАМАЗКА</a>
-      <a href="#order">ДОМАШНА РАКИЯ (52° MIN)</a>
+      <a href="#top">NACHALO</a>
+      <a href="#order">IZKOPI &amp; ZAMAZKA</a>
+      <a href="#order">DOMASHNA RAKIYA (52° MIN)</a>
+      <button type="button" class="bg-btn" id="bgUploadBtn">KACHI FON (1 SNIMKA)</button>
+      <input type="file" id="bgFileInput" accept="image/*" hidden />
       <a href="tel:0889166064" class="tel">0889 166 064</a>
     </nav>
   </header>
   <main id="top">
     <div class="gallery">
-      <img src="/assets/1.jpg" alt="Снимка 1" onerror="this.style.display='none'" />
-      <img src="/assets/2.jpg" alt="Снимка 2" onerror="this.style.display='none'" />
-      <img src="/assets/3.jpg" alt="Снимка 3" onerror="this.style.display='none'" />
+      <img src="/assets/1.webp" alt="Snimka 1" title="Klikni za fon" onclick="setBg(this.src)" />
+      <img src="/assets/2.jpg" alt="Snimka 2" title="Klikni za fon" onclick="setBg(this.src)" />
+      <img src="/assets/3.webp" alt="Snimka 3" title="Klikni za fon" onclick="setBg(this.src)" />
     </div>
     <div class="panel" id="order">
-      <div class="kicker">Богът на замазките &amp; изкопите</div>
-      <h1>ИЗКОПИ &amp; ЗАМАЗКА • ДОМАШНА РАКИЯ 52° • БАНКЕТ ПОД НАВЕС С НАЙЛОН</h1>
-      <div class="phone-box">ТЕЛЕФОН ЗА ПОРЪЧКИ: 0889 166 064</div>
-      <a class="btn" href="tel:0889166064">ПОРЪЧАЙ ЗАМАЗКА / РАКИЯ</a>
+      <div class="kicker">Bogyt na zamazkite &amp; izkopite</div>
+      <h1>IZKOPI &amp; ZAMAZKA • DOMASHNA RAKIYA 52° • BANKET POD NAVES S NAYLON</h1>
+      <div class="phone-box">TELEFON ZA PORYCHKI: 0889 166 064</div>
+      <a class="btn" href="tel:0889166064">PORYCHAY ZAMAZKA / RAKIYA</a>
     </div>
   </main>
   <footer>&copy; 2026 ivan-severnqko-sus-golemio-kur &bull; EM-NESI &amp; PUTZMAISTER &bull; HOSTED ON RENDER</footer>
+  <script>
+    function setBg(url) {
+      document.body.style.backgroundImage =
+        `linear-gradient(rgba(15, 17, 20, 0.45), rgba(15, 17, 20, 0.65)), url('${url}')`;
+    }
+    const savedBg = localStorage.getItem('zamazka_custom_bg');
+    if (savedBg) setBg(savedBg);
+
+    const btn = document.getElementById('bgUploadBtn');
+    const input = document.getElementById('bgFileInput');
+    btn.addEventListener('click', () => input.click());
+    input.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try { localStorage.setItem('zamazka_custom_bg', reader.result); } catch (_) {}
+        setBg(reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
 </body>
 </html>
