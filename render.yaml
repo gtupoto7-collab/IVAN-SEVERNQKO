@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: zamazka-site-ivan-severnqko
-    runtime: node
-    buildCommand: npm install
-    startCommand: npm start
+    name: ivan-severnqko-sus-golemio-kur
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
