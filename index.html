@@ -209,6 +209,15 @@
       margin-bottom: 12px;
       letter-spacing: 0.6px;
     }
+        .calc-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(110px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 600px) {
+      .calc-grid-3 { grid-template-columns: 1fr; }
+    }
     .calc-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(120px, 1fr));
@@ -333,30 +342,44 @@
         </div>
       </div>
 
-      <div class="smetalo-box" id="smetalo">
-        <div class="smetalo-title">СМЕТАЛО — ЗАМАЗКА / БЕТОН (m³)</div>
-        <div class="calc-grid">
+            <div class="smetalo-box" id="smetalo">
+        <div class="smetalo-title">SMETALO — SREDNA DEBELINA, KV. METRI, KUBATURA &amp; PQSUK</div>
+        <div class="calc-grid-3">
           <div class="calc-field">
-            <label for="areaInput">Площ (m²)</label>
+            <label for="areaInput">Kv. metri (m²)</label>
             <input type="number" id="areaInput" value="100" min="0.1" step="0.1" />
           </div>
           <div class="calc-field">
-            <label for="thickInput">Дебелина (cm)</label>
-            <input type="number" id="thickInput" value="4" min="0.5" step="0.5" />
+            <label for="thickInput">Sredna debelina (cm)</label>
+            <input type="number" id="thickInput" value="6" min="0.5" step="0.5" />
           </div>
           <div class="calc-field">
-            <label for="wasteSelect">Запас / фири за фирмата</label>
+            <label for="sandDensity">Pqsuk (t / m³)</label>
+            <input type="number" id="sandDensity" value="1.5" min="1.0" max="2.0" step="0.05" />
+          </div>
+        </div>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="wasteSelect">Zapas / firi za firmata</label>
             <select id="wasteSelect">
-              <option value="0" selected>0% (точен обем)</option>
-              <option value="5">+5% (стандартен запас)</option>
-              <option value="10">+10% (неравности)</option>
+              <option value="0">0% (tochen obem)</option>
+              <option value="5" selected>+5% (standarten zapas)</option>
+              <option value="10">+10% (neravnosti)</option>
+              <option value="15">+15% (maks dopusk)</option>
             </select>
           </div>
           <div class="calc-field">
-            <label for="priceInput">Цена за 1 m³ (лв / €)</label>
+            <label for="priceInput">Cena za 1 m³ (lv / €)</label>
             <input type="number" id="priceInput" value="0" min="0" step="1" />
           </div>
         </div>
+        <div class="calc-result" id="calcResult"></div>
+        <div class="calc-actions">
+          <button type="button" class="calc-btn" id="calcBtn">SMETNI</button>
+          <a class="btn" href="tel:0889166064">PORYCHAY: 0889 166 064</a>
+        </div>
+      </div>
+    </div>
         <div class="calc-result" id="calcResult">
           Точен обем: <strong>4.00 m³</strong><br />
           С запас: <strong>4.00 m³</strong>
@@ -391,8 +414,9 @@
       reader.readAsDataURL(file);
     });
 
-    const areaEl = document.getElementById('areaInput');
+        const areaEl = document.getElementById('areaInput');
     const thickEl = document.getElementById('thickInput');
+    const sandEl = document.getElementById('sandDensity');
     const wasteEl = document.getElementById('wasteSelect');
     const priceEl = document.getElementById('priceInput');
     const resultEl = document.getElementById('calcResult');
@@ -401,24 +425,30 @@
     function updateCalc() {
       const area = Math.max(0, parseFloat(areaEl.value) || 0);
       const thickCm = Math.max(0, parseFloat(thickEl.value) || 0);
+      const sandDens = Math.max(0, parseFloat(sandEl.value) || 1.5);
       const wastePct = Math.max(0, parseFloat(wasteEl.value) || 0);
       const price = Math.max(0, parseFloat(priceEl.value) || 0);
 
       const exactM3 = area * (thickCm / 100);
       const totalM3 = exactM3 * (1 + wastePct / 100);
+      const minM3 = exactM3 * 0.85;
+      const maxM3 = exactM3 * 1.15;
+      const sandTons = totalM3 * sandDens;
       const cost = totalM3 * price;
 
-      let html = `Точен обем (${area} m² × ${thickCm} cm): <strong>${exactM3.toFixed(2)} m³</strong><br />`;
-      html += `За поръчка (${wastePct}% запас): <strong>${totalM3.toFixed(2)} m³</strong>`;
+      let html = `Kubatura (${area} m² × ${thickCm} cm sredna): <strong>${exactM3.toFixed(2)} m³</strong><br />`;
+      html += `Za porychka (${wastePct}% zapas): <strong>${totalM3.toFixed(2)} m³</strong><br />`;
+      html += `Tochnost ±15% (maks dopusk): <strong>${minM3.toFixed(2)} – ${maxM3.toFixed(2)} m³</strong><br />`;
+      html += `Pqsuk (pribl. ${sandDens.toFixed(2)} t/m³): <strong>${sandTons.toFixed(2)} t</strong> (${Math.round(sandTons * 1000)} kg)`;
       if (price > 0) {
-        html += `<br />Ориентировъчна сума: <strong>${cost.toFixed(2)}</strong>`;
+        html += `<br />Orientirovychna suma: <strong>${cost.toFixed(2)}</strong>`;
       }
       resultEl.innerHTML = html;
     }
 
-    [areaEl, thickEl, wasteEl, priceEl].forEach((el) => el.addEventListener('input', updateCalc));
-    wasteEl.addEventListener('change', updateCalc);
-    calcBtn.addEventListener('click', updateCalc);
+    [areaEl, thickEl, sandEl, priceEl].forEach((el) => el && el.addEventListener('input', updateCalc));
+    if (wasteEl) wasteEl.addEventListener('change', updateCalc);
+    if (calcBtn) calcBtn.addEventListener('click', updateCalc);
     updateCalc();
   </script>
 </body>
