@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ivan-severnqko-sus-golemio-kur | EM-NESI & PUTZMAISTER</title>
+  <title>Иван Северняка от големия кур от даскалово | EM-NESI & PUTZMAISTER</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -43,6 +43,7 @@
     .brand { font-weight: 900; color: #f5b301; letter-spacing: 1px; }
     nav { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
     nav a { color: #f8f9fa; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+    nav a:hover { color: #ffd43b; }
     .tel { background: #f5b301; color: #000; padding: 7px 14px; border-radius: 6px; font-weight: 900; text-decoration: none; }
     .bg-btn {
       background: #2b2f36;
@@ -53,13 +54,29 @@
       font-weight: 800;
       cursor: pointer;
     }
+    .hero-banner {
+      padding: 18px 24px 0;
+    }
+    .hero-title {
+      display: inline-block;
+      background: rgba(15, 17, 20, 0.92);
+      border: 2px solid #f5b301;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: clamp(1.35rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #ffd43b;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
     main {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 24px;
-      padding: 28px 24px;
+      padding: 20px 24px 28px;
     }
     .gallery {
       display: grid;
@@ -120,23 +137,25 @@
       .card-333 { grid-column: span 2; }
     }
     .panel {
-      max-width: 540px;
+      max-width: 560px;
       background: rgba(20, 22, 25, 0.90);
       border: 1px solid rgba(245, 179, 1, 0.65);
       border-radius: 10px;
       padding: 22px;
     }
     .kicker { color: #f5b301; font-size: 0.85rem; font-weight: 800; text-transform: uppercase; margin-bottom: 6px; }
-    h1 { font-size: 1.6rem; line-height: 1.25; margin-bottom: 12px; }
+    h2 { font-size: 1.45rem; line-height: 1.25; margin-bottom: 12px; }
     .phone-box { font-weight: 800; color: #ffd43b; margin-bottom: 14px; }
     .btn {
       display: inline-block;
       background: #f5b301;
       color: #000;
       font-weight: 900;
-      padding: 12px 22px;
+      font-size: 1.05rem;
+      padding: 12px 24px;
       border-radius: 7px;
       text-decoration: none;
+      letter-spacing: 0.5px;
     }
     footer {
       text-align: center;
@@ -151,17 +170,25 @@
   <header>
     <div class="brand">EM-NESI &amp; PUTZMAISTER</div>
     <nav>
-      <a href="#top">НАЧАЛО</a>
-      <a href="#order">ИЗКОПИ &amp; ЗАМАЗКА</a>
-      <a href="#order">ДОМАШНА РАКИЯ (52° MIN)</a>
+      <a href="#kurvi">Курви</a>
+      <a href="#pateta">Патета надписи</a>
+      <a href="#ivan">Иван с големия кур</a>
+      <a href="#top">Начало</a>
+      <a href="#order">Изкопи &amp; замазка</a>
+      <a href="#order">Домашна ракия (52° min)</a>
       <button type="button" class="bg-btn" id="bgUploadBtn">KACHI FON (1 SNIMKA)</button>
       <input type="file" id="bgFileInput" accept="image/*" hidden />
       <a href="tel:0889166064" class="tel">0889 166 064</a>
     </nav>
   </header>
+
+  <div class="hero-banner">
+    <h1 class="hero-title">Иван Северняка от големия кур от даскалово</h1>
+  </div>
+
   <main id="top">
-    <div class="gallery">
-      <div class="card" onclick="setBg(this.querySelector('img').src)">
+    <div class="gallery" id="ivan">
+      <div class="card" id="kurvi" onclick="setBg(this.querySelector('img').src)">
         <img src="/assets/1.webp" alt="Дарко" />
         <div class="cap-bottom">уебсайт</div>
       </div>
@@ -179,7 +206,7 @@
         />
       </div>
 
-      <div class="card card-333" onclick="setBg(this.querySelector('img').src)">
+      <div class="card card-333" id="pateta" onclick="setBg(this.querySelector('img').src)">
         <div class="cap-top">официал банкет</div>
         <img
           src="/assets/333.webp"
@@ -191,12 +218,12 @@
 
     <div class="panel" id="order">
       <div class="kicker">Богът на замазките &amp; изкопите</div>
-      <h1>ИЗКОПИ &amp; ЗАМАЗКА • ДОМАШНА РАКИЯ 52° • БАНКЕТ ПОД НАВЕС С НАЙЛОН</h1>
-      <div class="phone-box">ТЕЛЕФОН ЗА ПОРЪЧКИ: 0889 166 064</div>
-      <a class="btn" href="tel:0889166064">ПОРЪЧАЙ ЗАМАЗКА / РАКИЯ</a>
+      <h2>ИЗКОПИ &amp; ЗАМАЗКА • ДОМАШНА РАКИЯ 52° • БАНКЕТ ПОД НАВЕС С НАЙЛОН</h2>
+      <div class="phone-box">ТЕЛЕФОН ЗА ПОРЪЧКИ (ЗАМАЗКА / РАКИЯ / ГОЛЯМ КУР): 0889 166 064</div>
+      <a class="btn" href="tel:0889166064">0889 166 064</a>
     </div>
   </main>
-  <footer>&copy; 2026 ivan-severnqko-sus-golemio-kur &bull; EM-NESI &amp; PUTZMAISTER &bull; HOSTED ON RENDER</footer>
+  <footer>&copy; 2026 Иван Северняка от големия кур от даскалово &bull; EM-NESI &amp; PUTZMAISTER &bull; HOSTED ON RENDER</footer>
   <script>
     function setBg(url) {
       document.body.style.backgroundImage =
