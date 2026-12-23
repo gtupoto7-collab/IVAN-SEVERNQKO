@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAMAZKA-SITE | IVAN-СЕВЕРНЯКО</title>
+  <style>
+    :root {
+      --bg-dark: #141619;
+      --card-bg: #1e2228;
+      --accent-yellow: #f5b301;
+      --accent-red: #d92626;
+      --text-light: #f1f3f5;
+      --text-muted: #adb5bd;
+      --border: #343a40;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* Hazard stripe bar */
+    .hazard-bar {
+      height: 12px;
+      background: repeating-linear-gradient(
+        45deg,
+        #f5b301,
+        #f5b301 20px,
+        #141619 20px,
+        #141619 40px
+      );
+    }
+
+    header {
+      background: #1b1e23;
+      border-bottom: 2px solid var(--accent-yellow);
+      padding: 15px 25px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--accent-yellow);
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-yellow);
+    }
+
+    .phone-btn {
+      background: var(--accent-yellow);
+      color: #000;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 0 12px rgba(245, 179, 1, 0.35);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 50px;
+      background: radial-gradient(circle at top, #2c313a 0%, #141619 70%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 900;
+      color: var(--accent-red);
+      text-shadow: 2px 3px 0 #000, 0 0 25px rgba(217, 38, 38, 0.5);
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .badges-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin: 25px 0;
+    }
+
+    .emblem {
+      background: linear-gradient(145deg, #2b3038, #191c21);
+      border: 3px solid var(--accent-yellow);
+      border-radius: 50%;
+      width: 155px;
+      height: 155px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: var(--accent-yellow);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      text-transform: uppercase;
+      padding: 10px;
+    }
+
+    .emblem small {
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    .emblem.shield {
+      border-radius: 18px 18px 50% 50%;
+      border-color: #ced4da;
+      color: #f8f9fa;
+    }
+
+    .hero-subtitle {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent-yellow);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--text-light);
+      margin-bottom: 30px;
+      font-style: italic;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(180deg, #ffd43b, #f59f00);
+      color: #000;
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 16px 34px;
+      border-radius: 8px;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 0 6px 20px rgba(245, 159, 0, 0.4);
+      border: 2px solid #fff3bf;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 50px 20px;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--accent-yellow);
+      text-transform: uppercase;
+      margin-bottom: 25px;
+      border-left: 5px solid var(--accent-red);
+      padding-left: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+    }
+
+    .card h3 {
+      color: var(--accent-yellow);
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Master Logic / Abacus */
+    .logic-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      align-items: center;
+      background: #1a1d22;
+      border: 2px dashed var(--accent-yellow);
+      border-radius: 12px;
+      padding: 30px;
+    }
+
+    .chalkboard {
+      background: #232925;
+      border: 8px solid #6c4f3d;
+      border-radius: 8px;
+      padding: 25px;
+      text-align: center;
+      font-family: 'Courier New', Courier, monospace;
+      color: #f8f9fa;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .chalkboard .eq {
+      font-size: 2.2rem;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin: 8px 0;
+    }
+
+    .abacus-frame {
+      background: #5c3d2e;
+      border: 6px solid #3e2723;
+      border-radius: 8px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .abacus-row {
+      position: relative;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .abacus-row::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: #d7ccc8;
+      z-index: 0;
+    }
+
+    .bead {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      position: relative;
+      z-index: 1;
+      cursor: pointer;
+      transition: transform 0.2s;
+      border: 1px solid rgba(0,0,0,0.4);
+    }
+
+    .bead.moved {
+      transform: translateX(45px);
+    }
+
+    /* Form */
+    form {
+      display: grid;
+      gap: 15px;
+      max-width: 550px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #141619;
+      color: var(--text-light);
+      font-size: 1rem;
+    }
+
+    .msg-success {
+      margin-top: 15px;
+      padding: 12px;
+      background: #1e3a24;
+      border: 1px solid #2b8a3e;
+      color: #b2f2bb;
+      border-radius: 6px;
+      display: none;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #111315;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hazard-bar"></div>
+
+  <header>
+    <div class="logo">EM-NESI <span>&amp;</span> PUTZMAISTER</div>
+    <nav>
+      <a href="#home">Начало</a>
+      <a href="#services">Изкопи &amp; Замазка</a>
+      <a href="#rakiq">Домашна Ракия</a>
+      <a href="#banket">Банкети</a>
+      <a href="#logic">Логика</a>
+      <a href="#order">Контакти</a>
+      <a href="tel:+359888123456" class="phone-btn">📞 +359 888 123 456</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h1 class="hero-title">IVAN-СЕВЕРНЯКО</h1>
+    <div class="badges-row">
+      <div class="emblem shield">
+        EM-NESI
+        <small>ОРИГИНАЛ</small>
+      </div>
+      <div class="emblem">
+        PUTZMAISTER
+        <small>ТЕЖКА МАШИНА</small>
+      </div>
+    </div>
+    <p class="hero-subtitle">Богът на замазките &amp; изкопите</p>
+    <p class="hero-desc">IZKOPUVAME DOMASHNA RAKIQ! Целата рода на банкет под навеса с найлон.</p>
+    <a href="#order" class="cta-btn">Поръчай замазка / ракия</a>
+  </section>
+
+  <div class="container" id="services">
+    <h2 class="section-title">Услуги и Банкет</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>🏗️ Изкопи &amp; Замазка</h3>
+        <p>Пясък за замазка на купче до белия фургон, пале с чували цимент и тежка машина на обекта.</p>
+      </div>
+      <div class="card" id="rakiq">
+        <h3>🥃 Домашна Ракия</h3>
+        <p>Изкопуваме домашна ракия директно от билборда до машината. Най-добрата логистика за банкета.</p>
+      </div>
+      <div class="card" id="banket">
+        <h3>🐑 Чеверме &amp; Навес</h3>
+        <p>Навес с найлон, дълги маси и пейки за целата рода. Агне на чеверме, въртящо се на жарава пред обекта.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="logic">
+    <h2 class="section-title">Логика на майстора</h2>
+    <div class="logic-box">
+      <div class="chalkboard">
+        <div class="eq">1 + 1 = 5</div>
+        <div class="eq">2 - 6 = 2</div>
+        <p style="color: #adb5bd; font-size: 0.9rem; margin-top: 10px;">
+          Сметката винаги излиза, когато си на обекта!
+        </p>
+      </div>
+      <div>
+        <p style="margin-bottom: 12px; color: var(--text-light); font-weight: 600;">
+          Интерактивно сметало (цъкай на топчетата):
+        </p>
+        <div class="abacus-frame" id="abacus"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="order">
+    <h2 class="section-title">Поръчай замазка / ракия</h2>
+    <div class="card">
+      <form id="orderForm">
+        <input type="text" id="name" placeholder="Твоето име" required />
+        <input type="tel" id="phone" placeholder="Телефон за връзка" required />
+        <select id="service">
+          <option value="Замазка и изкопи">Замазка и изкопи</option>
+          <option value="Домашна ракия">Домашна ракия</option>
+          <option value="Банкет с чеверме под навеса">Банкет с чеверме под навеса</option>
+          <option value="Пълен пакет (Всичко накуп)">Пълен пакет (Всичко накуп)</option>
+        </select>
+        <textarea id="note" rows="3" placeholder="Адрес на обекта или колко души е родата..."></textarea>
+        <button type="submit" class="cta-btn">Изпрати заявката</button>
+      </form>
+      <div class="msg-success" id="successMsg">
+        Заявката е приета! Екипът на IVAN-СЕВЕРНЯКО пали машината и жаравата.
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 ZAMAZKA-SITE | IVAN-СЕВЕРНЯКО &bull; EM-NESI &amp; PUTZMAISTER
+  </footer>
+
+  <script>
+    const abacus = document.getElementById('abacus');
+    const colors = ['#fa5252', '#fd7e14', '#fab005', '#40c057', '#228be6'];
+
+    colors.forEach(color => {
+      const row = document.createElement('div');
+      row.className = 'abacus-row';
+      for (let i = 0; i < 6; i++) {
+        const bead = document.createElement('div');
+        bead.className = 'bead';
+        bead.style.backgroundColor = color;
+        bead.addEventListener('click', () => {
+          bead.classList.toggle('moved');
+        });
+        row.appendChild(bead);
+      }
+      abacus.appendChild(row);
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('successMsg').style.display = 'block';
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

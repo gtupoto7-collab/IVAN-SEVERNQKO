@@ -1,0 +1,17 @@
+{
+  "name": "zamazka-site",
+  "version": "1.0.0",
+  "description": "ZAMAZKA-SITE | IVAN-SEVERNQKO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gtupoto7-collab/ZAMAZKA-SITE.git"
+  },
+  "author": "gtupoto7-collab",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
